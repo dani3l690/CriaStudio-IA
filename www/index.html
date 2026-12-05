@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CriaStudio IA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="splash">
+  <img src="icon.png" alt="CriaStudio IA" onerror="this.style.display='none'">
+  <div class="splash-name">CriaStudio IA</div>
+  <div class="splash-sub">Crie apps, corte vídeos, anime ideias</div>
+</div>
+
+<header>
+  <img src="icon.png" alt="" onerror="this.style.display='none'">
+  <div>
+    <div class="app-title">Cria<span>Studio</span> IA</div>
+    <small>Apps • Cortes • Animação — tudo grátis</small>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ABA 1: CRIAR APP/SITE ============ -->
+  <section class="tab active" id="tab-criar">
+    <div class="card">
+      <h2>✨ Criar App / Site</h2>
+      <p>Descreva o que você quer e a IA gera um site ou app em um único arquivo HTML, que roda no navegador do celular.</p>
+      <br>
+      <label for="prompt">O que você quer criar?</label>
+      <textarea id="prompt" placeholder="Ex.: um site de cardápio para sorveteria com sabores e preços..."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="btn-mic" type="button">🎤 Falar</button>
+        <button class="btn" id="btn-gerar" type="button" style="flex:2">Gerar app / site</button>
+      </div>
+      <div class="examples">
+        <button class="example" type="button" data-ex="um site de cardápio para sorveteria">🍦 um site de cardápio para sorveteria</button>
+        <button class="example" type="button" data-ex="um app de lista de compras">🛒 um app de lista de compras</button>
+        <button class="example" type="button" data-ex="uma página de aniversário">🎂 uma página de aniversário</button>
+      </div>
+      <div class="progress hidden" id="progress-wrap"><div id="progress-bar"></div></div>
+      <div class="status" id="status-criar"></div>
+    </div>
+
+    <div class="card hidden" id="preview-card">
+      <h2>Prévia</h2>
+      <iframe class="preview" id="preview-frame" sandbox="allow-scripts"></iframe>
+      <div class="row" style="margin-top:10px">
+        <button class="btn secondary" id="btn-fullscreen" type="button">⛶ Abrir em tela cheia</button>
+        <button class="btn secondary" id="btn-salvar-html" type="button">💾 Salvar arquivo HTML</button>
+        <button class="btn secondary" id="btn-copiar-html" type="button">📋 Copiar código</button>
+        <button class="btn secondary" id="btn-share-html" type="button">📤 Compartilhar</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="publish-card">
+      <h2>🌐 Publicar site</h2>
+      <p>Nenhum host gratuito publica sozinho, sem conta: é preciso entrar no site do host e enviar o arquivo. O CriaStudio IA salva o HTML no aparelho e abre o host para você — o site fica no ar de graça.</p>
+      <div class="row" style="margin:12px 0">
+        <button class="btn" id="btn-publicar" type="button">🌐 Publicar site (Netlify Drop)</button>
+      </div>
+      <p style="font-size:13px"><b>Passo a passo:</b> 1) toque no botão — o arquivo HTML é salvo no aparelho e a página do Netlify Drop abre no navegador; 2) no Netlify Drop, arraste ou escolha o arquivo HTML salvo; 3) pronto: o site ganha um endereço e fica no ar de graça.</p>
+      <p style="font-size:13px;margin-top:8px"><b>Outras opções gratuitas:</b></p>
+      <div class="list-item" style="margin-top:6px">
+        <div class="t">Netlify Drop <span style="color:var(--green);font-size:12px">— recomendado</span></div>
+        <div class="d">Arraste o arquivo e o site já fica no ar. Precisa de conta gratuita.</div>
+        <div class="actions"><button class="btn secondary small" type="button" data-host="https://app.netlify.com/drop">Abrir Netlify Drop</button></div>
+      </div>
+      <div class="list-item">
+        <div class="t">GitHub Pages</div>
+        <div class="d">Envie o arquivo para um repositório no GitHub e ative o Pages nas configurações. Precisa de conta gratuita no GitHub.</div>
+        <div class="actions"><button class="btn secondary small" type="button" data-host="https://pages.github.com">Abrir GitHub Pages</button></div>
+      </div>
+      <div class="list-item">
+        <div class="t">tiiny.host</div>
+        <div class="d">Envie o arquivo e receba um link na hora. Precisa de conta gratuita.</div>
+        <div class="actions"><button class="btn secondary small" type="button" data-host="https://tiiny.host">Abrir tiiny.host</button></div>
+      </div>
+      <div class="status" id="status-publicar"></div>
+    </div>
+
+    <div class="card">
+      <h2>📁 Meus projetos</h2>
+      <div id="lista-projetos"><p>Nenhum projeto salvo ainda.</p></div>
+    </div>
+
+    <footer><b>CriaStudio IA</b> gera sites e apps em HTML que rodam no navegador. Virar um APK de verdade, instalável na Play Store, é outro passo (precisa empacotar o HTML com uma ferramenta como o Capacitor).</footer>
+  </section>
+
+  <!-- ============ ABA 2: CORTAR VÍDEO ============ -->
+  <section class="tab" id="tab-cortar">
+    <div class="card">
+      <h2>✂️ Cortar Vídeo</h2>
+      <p>Transforme vídeos longos em clips curtos e verticais, prontos para Reels, TikTok e Shorts.</p>
+    </div>
+
+    <div class="note"><b>Seja honesto:</b> o celular não roda o <b>AutoClip</b> completo (<span style="word-break:break-all">github.com/zhouxiaoka/autoclip</span>, MIT) — é um programa de PC que processa vídeos longos com IA. Aqui você tem duas opções:</div>
+
+    <div class="card">
+      <h3>🌐 Modo Online — quso.ai</h3>
+      <p>Importe o vídeo no quso.ai (plano grátis aceita até 150 min) e ele corta em clips verticais automaticamente. Se a página não abrir aqui dentro, use o botão para abrir no navegador.</p>
+      <div class="row" style="margin:12px 0">
+        <button class="btn secondary" id="btn-quso-open" type="button">Abrir o quso.ai no navegador</button>
+      </div>
+      <iframe id="quso-frame" src="https://quso.ai" style="width:100%;height:420px;border:1px solid var(--border);border-radius:10px;background:#fff"></iframe>
+      <p style="font-size:13px;margin-top:8px">Se a área acima ficar em branco, o quso.ai bloqueou a abertura dentro do app — use o botão "Abrir o quso.ai no navegador" que funciona sempre.</p>
+    </div>
+
+    <div class="card">
+      <h3>📱 Modo Do celular — melhores momentos</h3>
+      <p>O app analisa o <b>áudio</b> do vídeo e sugere os 5 melhores momentos (~30 s cada). Depois você exporta o trecho em formato vertical 9:16, com a legenda que digitar.</p>
+      <div class="row" style="margin:12px 0">
+        <label class="btn secondary" for="input-video" style="text-align:center">📂 Escolher vídeo</label>
+        <input type="file" id="input-video" accept="video/*" class="hidden">
+        <button class="btn" id="btn-analisar" type="button" disabled>Ver momentos</button>
+      </div>
+      <div class="status" id="status-corte"></div>
+      <video id="video-src" controls playsinline class="hidden" style="max-width:100%"></video>
+      <div class="timeline hidden" id="timeline"></div>
+      <div id="momentos" class="row"></div>
+      <div id="corte-area" class="hidden">
+        <canvas id="canvas-corte" class="vert" width="540" height="960"></canvas>
+        <label for="legenda">Legenda do clip (aparece no vídeo)</label>
+        <input type="text" id="legenda" placeholder="Ex.: O melhor momento! 🔥" maxlength="90">
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="btn-exportar" type="button">🎬 Exportar clip</button>
+          <button class="btn secondary" id="btn-share-corte" type="button" disabled>📤 Compartilhar</button>
+        </div>
+        <div class="status" id="status-export"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎞️ Meus cortes</h2>
+      <div id="lista-cortes"><p>Nenhum corte salvo ainda.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ ABA 3: FERRAMENTAS ============ -->
+  <section class="tab" id="tab-ferramentas">
+    <div class="card">
+      <h2>🎬 Ferramentas de Animação</h2>
+      <p>Ferramentas <b>gratuitas e open source</b> para criar animações — citadas no reel do <b>@nikolassfaria</b>. Toque na estrela para favoritar. Funciona offline: a lista fica salva no app.</p>
+    </div>
+    <div class="searchbar">
+      <input type="text" id="busca-ferramenta" placeholder="🔍 Buscar ferramenta...">
+    </div>
+    <div class="filters" id="filtros">
+      <button class="chip active" data-cat="Todas" type="button">Todas</button>
+      <button class="chip" data-cat="Animação 2D/3D" type="button">Animação 2D/3D</button>
+      <button class="chip" data-cat="Vídeo" type="button">Vídeo</button>
+      <button class="chip" data-cat="Áudio" type="button">Áudio</button>
+      <button class="chip" data-cat="Código" type="button">Código</button>
+      <button class="chip" data-cat="Favoritas" type="button">★ Favoritas</button>
+    </div>
+    <div class="status" id="contagem-ferramentas"></div>
+    <div id="lista-ferramentas"></div>
+    <div class="note">Alguns links não foram confirmados no GitHub e apontam para a busca — o repositório exato pode ter outro nome. Veja o README do projeto com a verificação completa.</div>
+  </section>
+
+  <!-- ============ ABA 4: SOBRE ============ -->
+  <section class="tab" id="tab-sobre">
+    <div class="card" style="text-align:center">
+      <img src="icon.png" alt="CriaStudio IA" style="width:88px;height:88px;border-radius:22px;margin-bottom:10px" onerror="this.style.display='none'">
+      <h2>CriaStudio IA</h2>
+      <p>Versão 1.0.1</p>
+    </div>
+    <div class="card">
+      <h2>O que o app faz</h2>
+      <p style="margin-bottom:8px"><b>1. Criar App/Site</b> — descreva por texto ou voz e a IA gera um site/app em HTML único.</p>
+      <p style="margin-bottom:8px"><b>2. Cortar Vídeo</b> — corte online com o quso.ai ou encontre os melhores momentos de um vídeo do celular e exporte em 9:16 com legenda.</p>
+      <p><b>3. Ferramentas de Animação</b> — 18 ferramentas gratuitas e open source para criar animações, com busca, filtros e favoritos.</p>
+    </div>
+    <div class="card">
+      <h2>Privacidade</h2>
+      <p>Seus projetos, cortes e favoritos ficam <b>guardados no aparelho</b>. Nada é enviado para nenhum servidor nosso — o app não tem servidor.</p>
+    </div>
+    <div class="card">
+      <h2>Aviso</h2>
+      <p>A geração de sites/apps usa um serviço <b>gratuito na internet</b> (Pollinations), com limite diário. Quando o limite acaba, o app avisa e é só tentar no dia seguinte. O modo online de cortes usa o site quso.ai.</p>
+    </div>
+    <div class="card">
+      <h2>📱 Publicar na Google Play Store</h2>
+      <p>Publicar um app na Google Play Store não dá para fazer direto do celular: precisa de uma conta de desenvolvedor Google Play (US$ 25, pago uma vez) e de uma versão assinada do app (AAB), que é um passo separado.</p>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button type="button" data-tab="tab-criar" class="active"><span class="ic">✨</span>Criar</button>
+  <button type="button" data-tab="tab-cortar"><span class="ic">✂️</span>Cortar</button>
+  <button type="button" data-tab="tab-ferramentas"><span class="ic">🎬</span>Ferramentas</button>
+  <button type="button" data-tab="tab-sobre"><span class="ic">ℹ️</span>Sobre</button>
+</nav>
+
+<div class="modal" id="modal-full">
+  <div class="close-row"><button class="btn secondary small" id="btn-fechar-full" type="button">✕ Fechar</button></div>
+  <iframe id="full-frame" sandbox="allow-scripts"></iframe>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
